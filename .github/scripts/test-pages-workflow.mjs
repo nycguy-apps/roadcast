@@ -39,6 +39,6 @@ assert.equal(shouldDeploy([".github/workflows/pages.yml"]), true, "workflow chan
 assert.equal(shouldDeploy([".github/scripts/test-pages-workflow.mjs"]), true, "trigger-test change must deploy for validation");
 
 assert.match(workflow, /^  workflow_dispatch:\s*$/m, "manual dispatch must remain available");
-assert.doesNotMatch(workflow, /^  (pull_request|schedule):/m, "no PR or schedule trigger may be introduced");
+assert.doesNotMatch(workflow, /^  (pull_request|schedule|release|deployment):/m, "no PR, schedule, release, or deployment trigger may be introduced");
 assert.match(workflow, /cancel-in-progress:\s*false/, "active Pages deployments must not be cancelled");
 console.log("Pages workflow trigger tests passed.");
