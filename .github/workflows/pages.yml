@@ -3,6 +3,16 @@ name: Deploy RoadCast Pages
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - '.github/scripts/test-pages-workflow.mjs'
+      - 'index.html'
+      - 'assets/**'
+      - 'release.json'
+      - 'manifest.webmanifest'
+      - '.nojekyll'
+      - '/*.png'
+      - '/*.svg'
   workflow_dispatch:
 
 permissions:
@@ -12,7 +22,7 @@ permissions:
 
 concurrency:
   group: roadcast-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -22,6 +32,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Validate deployment trigger filters
+        run: node .github/scripts/test-pages-workflow.mjs
       - name: Stage published site
         run: |
           mkdir _site
